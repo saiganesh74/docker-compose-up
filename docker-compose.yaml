@@ -1,0 +1,33 @@
+services:
+  frontend:
+    build: /home/saiganesh/MERN-docker-compose/mern/frontend
+    ports:
+      - "5173:5173"
+    networks:
+      - mern-stack 
+
+  backend:
+    build: /home/saiganesh/MERN-docker-compose/mern/backend
+    ports:
+      - "5050:5050"
+    networks:
+      - mern-stack
+    depends_on:
+      - database
+
+  database:
+    image: mongo:latest 
+    ports:
+      - "27017:27017"
+    networks:
+      - mern-stack
+    volumes:
+      - mongo-data:/data/db 
+    
+networks:
+  mern-stack:
+    driver : bridge
+
+volumes:
+  mongo-data:
+    driver: local  
